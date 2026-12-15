@@ -1,0 +1,6 @@
+loki:
+  isDefault: false
+promtail:
+  enabled: true
+grafana:
+  enabled: false

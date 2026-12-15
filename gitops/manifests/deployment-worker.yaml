@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-worker
+  namespace: sentinelops
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: order-worker}
+  template:
+    metadata:
+      labels: {app: order-worker}
+    spec:
+      containers:
+        - name: order-worker
+          image: order-worker:dev
+          imagePullPolicy: IfNotPresent
+          env:
+            - {name: REDIS_HOST, value: redis}
+          ports:
+            - {name: metrics, containerPort: 8001}
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: order-worker
+  namespace: sentinelops
+spec:
+  selector:
+    matchLabels: {app: order-worker}
+  podMetricsEndpoints:
+    - port: metrics
+      path: /metrics

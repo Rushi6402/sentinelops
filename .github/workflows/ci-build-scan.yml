@@ -1,6 +1,7 @@
 name: ci-build-scan
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths: ["apps/**"]
@@ -40,7 +41,7 @@ jobs:
           tags: ${{ env.IMAGE }}:${{ github.sha }}
 
       - name: Trivy scan (fail on CRITICAL)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ env.IMAGE }}:${{ github.sha }}
           exit-code: "1"

@@ -66,3 +66,8 @@ def metrics():
 @app.get("/version")
 def version():
     return {"version": "v2"}
+
+
+@app.get("/version")
+def version():
+    return {"version": "v2"}

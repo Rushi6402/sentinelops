@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: error-rate
+  namespace: sentinelops
+spec:
+  metrics:
+    - name: error-rate
+      interval: 30s
+      initialDelay: 30s
+      failureLimit: 0
+      successCondition: isNaN(result[0]) || result[0] < 0.01
+      provider:
+        prometheus:
+          address: http://kube-prometheus-stack-prometheus.monitoring:9090
+          query: |
+            (
+              sum(rate(http_requests_total{app="api-gateway",status=~"5.."}[2m]))
+              /
+              sum(rate(http_requests_total{app="api-gateway"}[2m]))
+            ) or vector(0)

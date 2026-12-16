@@ -53,7 +53,35 @@ resource "helm_release" "loki_stack" {
   namespace  = "monitoring"
   repository = "https://grafana.github.io/helm-charts"
   chart      = "loki-stack"
+  wait       = false
   timeout    = 600
   values     = [file("${path.module}/values/loki-values.yaml")]
   depends_on = [helm_release.kube_prometheus_stack]
+}
+
+resource "helm_release" "argocd" {
+  name             = "argocd"
+  namespace        = "argocd"
+  create_namespace = true
+  repository       = "https://argoproj.github.io/argo-helm"
+  chart            = "argo-cd"
+  wait             = false
+  timeout          = 900
+  values           = [file("${path.module}/values/argocd-values.yaml")]
+  depends_on       = [kind_cluster.this]
+}
+
+resource "helm_release" "argo_rollouts" {
+  name             = "argo-rollouts"
+  namespace        = "argo-rollouts"
+  create_namespace = true
+  repository       = "https://argoproj.github.io/argo-helm"
+  chart            = "argo-rollouts"
+  timeout          = 600
+  depends_on       = [kind_cluster.this]
+
+  set {
+    name  = "dashboard.enabled"
+    value = "true"
+  }
 }

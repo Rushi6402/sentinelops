@@ -72,3 +72,25 @@ jobs:
           git diff --cached --quiet || git commit -m "chore: bump images to ${GITHUB_SHA::7} [skip ci]"
           git pull --rebase
           git push
+
+  update-manifests:
+    needs: build-scan-push
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bump image tags
+        run: |
+          OWNER=$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')
+          for app in api-gateway order-worker; do
+            sed -i -E "s|(image: ghcr.io/${OWNER}/sentinelops-${app}):.*|\1:${GITHUB_SHA}|" gitops/manifests/*.yaml
+          done
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add gitops/manifests
+          git diff --cached --quiet || git commit -m "chore: bump images to ${GITHUB_SHA::7} [skip ci]"
+          git pull --rebase
+          git push

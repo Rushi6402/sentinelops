@@ -4,3 +4,4 @@
 *.tfvars
 __pycache__/
 kubectl-argo-rollouts-*
+.env

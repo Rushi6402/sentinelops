@@ -41,7 +41,7 @@ resource "helm_release" "kube_prometheus_stack" {
   repository       = "https://prometheus-community.github.io/helm-charts"
   chart            = "kube-prometheus-stack"
   timeout          = 900
-  values           = [file("${path.module}/values/prometheus-values.yaml"), file("${path.module}/values/prometheus-lite.yaml")]
+  values           = [file("${path.module}/values/prometheus-values.yaml"), file("${path.module}/values/prometheus-lite.yaml"), file("${path.module}/values/alertmanager-values.yaml")]
   depends_on       = [kind_cluster.this]
 }
 

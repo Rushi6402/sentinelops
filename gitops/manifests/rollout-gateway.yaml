@@ -25,7 +25,7 @@ spec:
     spec:
       containers:
         - name: api-gateway
-          image: ghcr.io/rushi6402/sentinelops-api-gateway:85aaa275e0579de9eb09cd708124d215ddc84787
+          image: ghcr.io/rushi6402/sentinelops-api-gateway:11b424995944223c0fc1442ba0988fdd81c4ef49
           imagePullPolicy: IfNotPresent
           env:
             - {name: REDIS_HOST, value: redis}

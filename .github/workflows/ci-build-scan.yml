@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        app: [api-gateway, order-worker]
+        app: [api-gateway, order-worker, webhook-receiver]
     steps:
       - uses: actions/checkout@v4
 
@@ -60,7 +60,7 @@ jobs:
       - name: Bump image tags
         run: |
           OWNER=$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')
-          for app in api-gateway order-worker; do
+          for app in api-gateway order-worker webhook-receiver; do
             sed -i -E "s|(image: ghcr.io/${OWNER}/sentinelops-${app}):.*|\1:${GITHUB_SHA}|" gitops/manifests/*.yaml
           done
 

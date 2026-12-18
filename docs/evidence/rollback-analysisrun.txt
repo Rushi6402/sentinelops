@@ -1,0 +1,80 @@
+Name:         api-gateway-7d49b59db5-3
+Namespace:    sentinelops
+Labels:       app=api-gateway
+              rollout-type=Background
+              rollouts-pod-template-hash=7d49b59db5
+Annotations:  rollout.argoproj.io/revision: 3
+API Version:  argoproj.io/v1alpha1
+Kind:         AnalysisRun
+Metadata:
+  Creation Timestamp:  2026-12-18T10:19:22Z
+  Generation:          5
+  Owner References:
+    API Version:           argoproj.io/v1alpha1
+    Block Owner Deletion:  true
+    Controller:            true
+    Kind:                  Rollout
+    Name:                  api-gateway
+    UID:                   d71bd67a-a664-4ad1-aff1-eebf3903e64a
+  Resource Version:        6720
+  UID:                     972a79db-dbcf-4b58-9097-886e07e433aa
+Spec:
+  Metrics:
+    Failure Limit:  0
+    Initial Delay:  30s
+    Interval:       30s
+    Name:           error-rate
+    Provider:
+      Prometheus:
+        Address:  http://kube-prometheus-stack-prometheus.monitoring:9090
+        Authentication:
+          Basic Auth:
+          oauth2:
+          sigv4:
+        Query:  (
+  sum(rate(http_requests_total{app="api-gateway",status=~"5.."}[2m]))
+  /
+  sum(rate(http_requests_total{app="api-gateway"}[2m]))
+) or vector(0)
+
+    Success Condition:  isNaN(result[0]) || result[0] < 0.01
+Status:
+  Completed At:  2026-12-18T10:20:52Z
+  Dry Run Summary:
+  Message:  Metric "error-rate" assessed Failed due to failed (1) > failureLimit (0)
+  Metric Results:
+    Count:   3
+    Failed:  1
+    Measurements:
+      Finished At:  2026-12-18T10:19:52Z
+      Phase:        Successful
+      Started At:   2026-12-18T10:19:52Z
+      Value:        [0]
+      Finished At:  2026-12-18T10:20:22Z
+      Phase:        Successful
+      Started At:   2026-12-18T10:20:22Z
+      Value:        [0.003909395599583779]
+      Finished At:  2026-12-18T10:20:52Z
+      Phase:        Failed
+      Started At:   2026-12-18T10:20:52Z
+      Value:        [0.02468151527370951]
+    Metadata:
+      Resolved Prometheus Query:  (
+  sum(rate(http_requests_total{app="api-gateway",status=~"5.."}[2m]))
+  /
+  sum(rate(http_requests_total{app="api-gateway"}[2m]))
+) or vector(0)
+
+    Name:        error-rate
+    Phase:       Failed
+    Successful:  2
+  Phase:         Failed
+  Run Summary:
+    Count:     1
+    Failed:    1
+  Started At:  2026-12-18T10:19:22Z
+Events:
+  Type     Reason             Age    From                 Message
+  ----     ------             ----   ----                 -------
+  Warning  MetricFailed       2m36s  rollouts-controller  Metric 'error-rate' Completed. Result: Failed
+  Warning  AnalysisRunFailed  2m36s  rollouts-controller  Analysis Completed. Result: Failed

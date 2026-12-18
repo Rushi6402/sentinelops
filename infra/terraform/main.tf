@@ -25,9 +25,6 @@ resource "kind_cluster" "this" {
     node {
       role = "worker"
     }
-    node {
-      role = "worker"
-    }
   }
 }
 
@@ -44,7 +41,7 @@ resource "helm_release" "kube_prometheus_stack" {
   repository       = "https://prometheus-community.github.io/helm-charts"
   chart            = "kube-prometheus-stack"
   timeout          = 900
-  values           = [file("${path.module}/values/prometheus-values.yaml")]
+  values           = [file("${path.module}/values/prometheus-values.yaml"), file("${path.module}/values/prometheus-lite.yaml")]
   depends_on       = [kind_cluster.this]
 }
 
@@ -68,7 +65,7 @@ resource "helm_release" "argocd" {
   wait             = false
   timeout          = 900
   values           = [file("${path.module}/values/argocd-values.yaml")]
-  depends_on       = [kind_cluster.this]
+  depends_on       = [helm_release.loki_stack]
 }
 
 resource "helm_release" "argo_rollouts" {
@@ -78,7 +75,7 @@ resource "helm_release" "argo_rollouts" {
   repository       = "https://argoproj.github.io/argo-helm"
   chart            = "argo-rollouts"
   timeout          = 600
-  depends_on       = [kind_cluster.this]
+  depends_on       = [helm_release.argocd]
 
   set {
     name  = "dashboard.enabled"

@@ -5,3 +5,4 @@
 __pycache__/
 kubectl-argo-rollouts-*
 .env
+infra/terraform/sentinelops-config

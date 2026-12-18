@@ -1,0 +1,45 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: sentinelops-alerts
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: sentinelops
+      rules:
+        - alert: HighCanaryErrorRate
+          expr: |
+            (
+              sum(rate(http_requests_total{app="api-gateway",status=~"5.."}[2m]))
+              /
+              sum(rate(http_requests_total{app="api-gateway"}[2m]))
+            ) > 0.01
+          for: 1m
+          labels: {severity: critical}
+          annotations:
+            summary: "api-gateway 5xx error ratio above 1%"
+            runbook: "docs/runbooks/RB-001-canary-rollback.md"
+        - alert: P95LatencyBreach
+          expr: |
+            histogram_quantile(0.95,
+              sum(rate(http_request_duration_seconds_bucket{app="api-gateway"}[2m])) by (le)
+            ) > 0.5
+          for: 2m
+          labels: {severity: warning}
+          annotations:
+            summary: "api-gateway p95 latency above 500ms"
+        - alert: PodCrashLooping
+          expr: increase(kube_pod_container_status_restarts_total{namespace="sentinelops"}[10m]) > 3
+          for: 1m
+          labels: {severity: critical}
+          annotations:
+            summary: "Pod {{ $labels.pod }} is restarting repeatedly"
+        - alert: ConsumerLag
+          expr: redis_queue_depth > 100
+          for: 2m
+          labels: {severity: warning}
+          annotations:
+            summary: "Redis order queue backlog above 100"
+            runbook: "docs/runbooks/RB-002-redis-lag.md"

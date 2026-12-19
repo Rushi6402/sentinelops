@@ -11,7 +11,7 @@ from prometheus_client import (CONTENT_TYPE_LATEST, Counter, Gauge, Histogram,
 
 app = FastAPI()
 r = redis.Redis(host=os.getenv("REDIS_HOST", "redis"), port=6379)
-error_rate = 0.0
+error_rate = float(os.getenv("CHAOS_ERROR_RATE", "0"))
 
 REQS = Counter("http_requests_total", "Total HTTP requests", ["method", "path", "status"])
 LAT = Histogram("http_request_duration_seconds", "Request duration", ["method", "path"])

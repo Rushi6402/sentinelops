@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
         - name: order-worker
-          image: ghcr.io/rushi6402/sentinelops-order-worker:63780a428df4ae6c1bca34ed07d78497141da6ed
+          image: ghcr.io/rushi6402/sentinelops-order-worker:a7c4a96c659d6cb692921827f75c9d745acc240c
           imagePullPolicy: IfNotPresent
           env:
             - {name: REDIS_HOST, value: redis}

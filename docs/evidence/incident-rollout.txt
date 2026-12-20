@@ -1,0 +1,42 @@
+Name:            api-gateway
+Namespace:       sentinelops
+Status:          ✖ Degraded
+Message:         RolloutAborted: Rollout aborted update to revision 13: Background analysis phase error/failed: Metric "error-rate" assessed Failed due to failed (1) > failureLimit (0)
+Strategy:        Canary
+  Step:          0/5
+  SetWeight:     0
+  ActualWeight:  0
+Images:          ghcr.io/rushi6402/sentinelops-api-gateway:6de7a91e2b36635480a9b8b89a1c3b634f726e3b (stable)
+Replicas:
+  Desired:       4
+  Current:       4
+  Updated:       0
+  Ready:         4
+  Available:     4
+
+NAME                                     KIND         STATUS        AGE  INFO
+⟳ api-gateway                            Rollout      ✖ Degraded    3d   
+├──# revision:13                                                         
+│  ├──⧉ api-gateway-55566b6757           ReplicaSet   • ScaledDown  25m  canary
+│  └──α api-gateway-55566b6757-13        AnalysisRun  ✖ Failed      13m  ✖ 1
+├──# revision:12                                                         
+│  ├──⧉ api-gateway-65984f9fb8           ReplicaSet   ✔ Healthy     17m  stable
+│  │  ├──□ api-gateway-65984f9fb8-nqk9s  Pod          ✔ Running     17m  ready:1/1,restarts:1
+│  │  ├──□ api-gateway-65984f9fb8-7bbln  Pod          ✔ Running     16m  ready:1/1,restarts:1
+│  │  ├──□ api-gateway-65984f9fb8-ft8sc  Pod          ✔ Running     15m  ready:1/1,restarts:1
+│  │  └──□ api-gateway-65984f9fb8-hxbm9  Pod          ✔ Running     15m  ready:1/1,restarts:1
+│  └──α api-gateway-65984f9fb8-12        AnalysisRun  ✔ Successful  17m  ✔ 4
+├──# revision:11                                                         
+│  └──α api-gateway-55566b6757-11        AnalysisRun  ✔ Successful  25m  ✔ 4
+├──# revision:10                                                         
+│  ├──⧉ api-gateway-5d5f5cf9d4           ReplicaSet   • ScaledDown  28h  
+│  └──α api-gateway-5d5f5cf9d4-10        AnalysisRun  ✔ Successful  38m  ✔ 4
+├──# revision:9                                                          
+│  ├──⧉ api-gateway-85fd8549d5           ReplicaSet   • ScaledDown  28h  
+│  └──α api-gateway-85fd8549d5-9         AnalysisRun  ✔ Successful  28h  ✔ 4
+├──# revision:8                                                          
+│  └──α api-gateway-5d5f5cf9d4-8         AnalysisRun  ✔ Successful  28h  ✔ 5
+├──# revision:7                                                          
+│  └──⧉ api-gateway-64c89d76fb           ReplicaSet   • ScaledDown  29h  
+└──# revision:6                                                          
+   └──⧉ api-gateway-5488f4d6f6           ReplicaSet   • ScaledDown  29h  

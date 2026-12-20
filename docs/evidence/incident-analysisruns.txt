@@ -1,0 +1,7 @@
+NAME                        STATUS       AGE
+api-gateway-55566b6757-11   Successful   25m
+api-gateway-55566b6757-13   Failed       13m
+api-gateway-5d5f5cf9d4-10   Successful   38m
+api-gateway-5d5f5cf9d4-8    Successful   28h
+api-gateway-65984f9fb8-12   Successful   17m
+api-gateway-85fd8549d5-9    Successful   28h
